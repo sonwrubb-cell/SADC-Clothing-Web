@@ -17,11 +17,12 @@
   --shadow: 0 18px 48px rgba(0,0,0,.08);
   --font: Inter,"Segoe UI",Arial,Helvetica,sans-serif;
   /* Cỡ chữ chính: chỉ cần sửa các biến này để thay đổi toàn website. */
-  --font-body: 17px;       /* Nội dung thông thường */
-  --font-nav: 15px;        /* Menu điều hướng */
-  --font-product: 16px;    /* Tên và giá sản phẩm */
-  --font-small: 13px;      /* Nội dung phụ */
-  --font-caption: 12px;   /* Nhãn nhỏ, mô tả ngắn */
+  --font-body: 18px;       /* Nội dung thông thường */
+  --font-nav: 16px;        /* Menu điều hướng */
+  --font-product: 18px;    /* Tên sản phẩm */
+  --font-price: 20px;      /* Giá sản phẩm */
+  --font-small: 15px;      /* Liên kết, nút và nội dung phụ */
+  --font-caption: 13px;    /* Nhãn nhỏ, mô tả ngắn */
 }
 
 * {
@@ -253,7 +254,7 @@ img {
   padding-inline: 10px 0;
   outline: none;
   color-scheme: dark;
-  font-size: 13px;
+  font-size: var(--font-small);
 }
 
 .header-search input::placeholder {
@@ -358,10 +359,10 @@ img {
 }
 
 .hero-lead {
-  max-width: 400px;
+  max-width: 440px;
   margin: 0 0 26px;
   color: #eef3ff;
-  font-size: 16px;
+  font-size: var(--font-body);
   line-height: 1.6;
 }
 
@@ -391,8 +392,9 @@ img {
   justify-content: center;
   gap: 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 800;
+  text-align: center;
   transition: .2s ease;
 }
 
@@ -458,7 +460,7 @@ img {
   gap: 8px;
   padding-block: 8px;
   border-bottom: 1px solid currentColor;
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 800;
 }
 
@@ -491,7 +493,7 @@ img {
   border: 1px solid #d9deec;
   border-radius: 5px;
   background: #fff;
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 900;
 }
 
@@ -681,7 +683,7 @@ img {
 
 .home-department p {
   margin: 12px 0;
-  font-size: 14px;
+  font-size: var(--font-small);
   line-height: 1.55;
 }
 
@@ -697,7 +699,7 @@ img {
   border-radius: 4px;
   padding: 5px 9px;
   background: rgb(255 255 255 / 58%);
-  font-size: 12px;
+  font-size: var(--font-caption);
   font-weight: 750;
 }
 
@@ -734,7 +736,7 @@ img {
 
 .look-copy h2 {
   margin: 0 0 10px;
-  font-size: clamp(23px, 2.8vw, 40px);
+  font-size: clamp(26px, 2.8vw, 40px);
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -.06em;
@@ -743,7 +745,7 @@ img {
 .look-copy p {
   margin: 0;
   color: #414b60;
-  font-size: 14px;
+  font-size: var(--font-small);
 }
 
 .look-images {
@@ -785,7 +787,7 @@ img {
   align-items: flex-start;
   gap: 5px;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 800;
   line-height: 1.35;
 }
@@ -797,7 +799,7 @@ img {
 }
 
 .look-price {
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: #414b60;
 }
 .home-studio {
@@ -891,7 +893,7 @@ img {
   margin: 0;
   padding: 0 26px 20px 4px;
   color: #484b52;
-  font-size: 15px;
+  font-size: var(--font-body);
   line-height: 1.65;
 }
 
@@ -973,12 +975,12 @@ img {
 
 .trust-item strong {
   display: block;
-  font-size: 14px;
+  font-size: var(--font-small);
 }
 
 .trust-item small {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: var(--muted);
   margin-top: 2px;
 }
@@ -1090,7 +1092,7 @@ img {
 }
 
 .product-price {
-  font-size: var(--font-product);
+  font-size: var(--font-price);
   font-weight: 900;
 }
 
@@ -1126,10 +1128,10 @@ img {
 }
 
 .product-actions .button {
-  min-height: 38px;
-  padding: 0 14px;
-  font-size: 13px;
-  flex: 1;
+  min-height: 40px;
+  padding: 0 9px;
+  font-size: calc(var(--font-small) - 1px);
+  flex: 1 1 auto;
 }
 
 .page-hero {
@@ -1180,7 +1182,7 @@ img {
 .page-hero p {
   color: #e1e9ff;
   max-width: 560px;
-  font-size: 15px;
+  font-size: var(--font-body);
   line-height: 1.6;
   margin: 12px 0 0;
 }
@@ -1215,7 +1217,7 @@ img {
   border-radius: 5px;
   min-height: 40px;
   padding: 0 18px;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 800;
 }
 
@@ -1323,12 +1325,12 @@ img {
 }
 
 .cart-line h3 {
-  font-size: 15px;
+  font-size: var(--font-product);
   margin: 0 0 5px;
 }
 
 .cart-line p {
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: #888;
   margin: 0 0 8px;
 }
@@ -1361,7 +1363,7 @@ img {
 }
 
 .cart-line-side strong {
-  font-size: 14px;
+  font-size: var(--font-small);
   display: block;
 }
 
@@ -1369,7 +1371,7 @@ img {
   background: none;
   border: 0;
   color: #888;
-  font-size: 11px;
+  font-size: var(--font-caption);
   text-decoration: underline;
   margin-top: 8px;
 }
@@ -1382,7 +1384,7 @@ img {
 }
 
 .summary-card h2 {
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: -.04em;
   margin: 0 0 18px;
 }
@@ -1391,7 +1393,7 @@ img {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 13px;
+  font-size: var(--font-small);
   color: #777;
   padding: 10px 0;
 }
@@ -1401,7 +1403,7 @@ img {
   margin-top: 8px;
   padding-top: 18px;
   color: #111;
-  font-size: 15px;
+  font-size: var(--font-product);
   font-weight: 900;
 }
 
@@ -1450,7 +1452,7 @@ img {
 
 .form-input, .form-select, .form-textarea {
   width: 100%;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .form-textarea {
@@ -1472,13 +1474,13 @@ img {
 }
 
 .contact-card h2 {
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: -.05em;
   margin: 0 0 8px;
 }
 
 .contact-card p {
-  font-size: 14px;
+  font-size: var(--font-small);
   color: #414b60;
 }
 
@@ -1519,12 +1521,12 @@ img {
 }
 
 .contact-info-item strong {
-  font-size: 14px;
+  font-size: var(--font-small);
   display: block;
 }
 
 .contact-info-item span {
-  font-size: 13px;
+  font-size: var(--font-caption);
 }
 
 .contact-info-item div span {
@@ -1572,7 +1574,7 @@ img {
 .about-copy p {
   max-width: 56ch;
   color: #414b60;
-  font-size: 15px;
+  font-size: var(--font-body);
   line-height: 1.75;
 }
 /* 08. CHÂN TRANG */
@@ -1596,13 +1598,13 @@ img {
 .footer-brand p {
   max-width: 260px;
   color: #aaa;
-  font-size: 13px;
+  font-size: var(--font-small);
   line-height: 1.8;
   margin: 18px 0;
 }
 
 .footer h4 {
-  font-size: 13px;
+  font-size: var(--font-small);
   text-transform: uppercase;
   letter-spacing: .13em;
   margin: 4px 0 16px;
@@ -1614,7 +1616,7 @@ img {
 }
 
 .footer-links a, .footer-links span {
-  font-size: 13px;
+  font-size: var(--font-small);
   color: #aaa;
 }
 
@@ -1690,14 +1692,14 @@ img {
 }
 
 .modal-content h2 {
-  font-size: 27px;
+  font-size: clamp(24px, 2.2vw, 30px);
   line-height: 1.15;
   letter-spacing: -.05em;
   margin: 8px 0;
 }
 
 .modal-content p {
-  font-size: 14px;
+  font-size: var(--font-small);
   color: #777;
   line-height: 1.8;
 }
@@ -1720,7 +1722,7 @@ img {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
-  font-size: 12px;
+  font-size: var(--font-caption);
 }
 
 .option-chip.selected, .option-chip:hover {
@@ -1828,7 +1830,7 @@ img {
   .mobile-nav a {
     padding: 13px 2px;
     border-bottom: 1px solid var(--line);
-    font-size: 13px;
+    font-size: var(--font-nav);
     font-weight: 700;
   }
 
@@ -1852,11 +1854,11 @@ img {
 /* RESPONSIVE: (max-width:700px) */
 @media (max-width:700px) {
   :root {
-    --font-body: 16px;
-    --font-nav: 14px;
-    --font-product: 15px;
-    --font-small: 12px;
-    --font-caption: 11px;
+    --font-body: 17px;
+    --font-product: 17px;
+    --font-price: 19px;
+    --font-small: 14px;
+    --font-caption: 12px;
   }
 
   body {
@@ -1925,7 +1927,6 @@ img {
   }
 
   .hero-lead {
-    font-size: 14px;
     margin-bottom: 18px;
   }
 
@@ -1940,7 +1941,6 @@ img {
 
   .home-nav a {
     gap: 5px;
-    font-size: 12px;
   }
 
   .home-nav a img {
@@ -1961,11 +1961,6 @@ img {
   .home-shelf-track {
     --shelf-gap: 10px;
     grid-auto-columns: calc((100% - var(--shelf-gap)) / 2);
-  }
-
-  .home-shelf-track .product-actions .button {
-    padding-inline: 5px;
-    font-size: 11px;
   }
 
   .look-grid, .home-studio-inner, .home-faq-inner, .home-department-grid {
@@ -1997,15 +1992,6 @@ img {
   .trust-item:nth-child(1), .trust-item:nth-child(2) {
     border-bottom: 1px solid var(--line);
   }
-
-  .trust-item strong {
-    font-size: 13px;
-  }
-
-  .trust-item small {
-    font-size: 11px;
-  }
-
 
   .product-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -2039,10 +2025,6 @@ img {
     min-height: 34px;
   }
 
-  .product-price {
-    font-size: var(--font-product);
-  }
-
   .product-old-price {
     font-size: var(--font-caption);
   }
@@ -2056,9 +2038,7 @@ img {
   }
 
   .product-actions .button {
-    min-height: 38px;
-    font-size: 12px;
-    padding: 0 8px;
+    padding-inline: 5px;
   }
 
   .page-hero {
@@ -2069,12 +2049,7 @@ img {
     font-size: clamp(36px, 8.5vw, 53px);
   }
 
-  .page-hero p {
-    font-size: 14px;
-  }
-
   .breadcrumbs {
-    font-size: 11px;
     margin-bottom: 14px;
   }
 
@@ -2092,13 +2067,13 @@ img {
   .tab-button {
     padding: 0 3px;
     min-height: 40px;
-    font-size: 12px;
+    font-size: var(--font-caption);
   }
 
   .toolbar-right {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 140px;
+    grid-template-columns: minmax(0, 1fr) 152px;
   }
 
   .search-input {
@@ -2109,7 +2084,7 @@ img {
   .select-input {
     min-width: 0;
     width: 100%;
-    font-size: 13px;
+    font-size: var(--font-small);
     padding: 0 8px;
   }
 
@@ -2135,18 +2110,6 @@ img {
   .cart-line img {
     width: 64px;
     height: 82px;
-  }
-
-  .cart-line h3 {
-    font-size: 14px;
-  }
-
-  .cart-line p {
-    font-size: 12px;
-  }
-
-  .cart-line-side strong {
-    font-size: 12px;
   }
 
   .qty-control button {
@@ -2177,7 +2140,7 @@ img {
   }
 
   .contact-card h2 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .footer {
@@ -2225,11 +2188,6 @@ img {
     padding: 22px;
   }
 
-  .modal-content h2 {
-    font-size: 22px;
-  }
-
-
 }
 
 /* RESPONSIVE: (max-width:380px) */
@@ -2242,16 +2200,17 @@ img {
     gap: 20px 8px;
   }
 
-  .product-name {
-    font-size: 13px;
+  .product-actions {
+    gap: 5px;
   }
 
   .product-actions .button {
-    font-size: 11px;
+    font-size: 12px;
+    padding-inline: 4px;
   }
 
   .toolbar-right {
-    grid-template-columns: 1fr 122px;
+    grid-template-columns: minmax(0, 1fr) 138px;
   }
 
   .brand-word {
