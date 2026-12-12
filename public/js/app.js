@@ -13,8 +13,13 @@
   let selectedProduct = null;
   let selectedSize = '';
   let selectedColor = '';
-  let activeFilter = new URLSearchParams(location.search).get('nhom') || 'Tất cả';
-  let searchText = '';
+  const query = new URLSearchParams(location.search);
+  const newArrivals = query.get('chon') === 'moi';
+  const clothingProducts = PRODUCTS.filter(product =>
+    product.category !== 'Phụ kiện' && (!newArrivals || product.tag === 'Mới' || product.tag === 'New drop')
+  );
+  let activeFilter = query.get('nhom') || 'Tất cả';
+  let searchText = query.get('q') || '';
   let sortMode = 'newest';
 
   const icon = (name) => {
@@ -44,21 +49,31 @@
 
   function header() {
     const current = document.body.dataset.page;
-    const links = [
+    const home = current === 'home';
+    const links = home ? [
+      ['san-pham.html?nhom=Nam','Đồ nam'],['san-pham.html?nhom=Nữ','Đồ nữ'],
+      ['san-pham.html?nhom=Unisex','Unisex'],['phu-kien.html','Phụ kiện'],
+      ['index.html#phoi-do','Phối đồ'],['ve-chung-toi.html','Về SADC']
+    ] : [
       ['index.html','Trang chủ','home'],['san-pham.html','Sản phẩm','products'],['phu-kien.html','Phụ kiện','accessories'],['ve-chung-toi.html','Về chúng tôi','about'],['lien-he.html','Liên hệ','contact']
     ];
     const nav = links.map(([href,label,key])=>`<a class="${current===key?'active':''}" href="/${href}">${label}</a>`).join('');
     $('#site-header').innerHTML = `
-      <div class="announcement">${CONFIG.announcement || 'TỰ TIN VỚI CHẤT RIÊNG · SADC CLOTHING'}</div>
       <header class="site-header"><div class="header-inner">
         <a class="brand" href="/index.html" aria-label="SADC trang chủ"><img class="brand-mark" src="/assets/brand/sadc-mark.svg" alt=""><span><span class="brand-word">SADC</span><small class="brand-sub">CLOTHING / STUDIO</small></span></a>
         <nav class="main-nav" aria-label="Điều hướng chính">${nav}</nav>
         <div class="header-actions">
-          <a class="icon-btn" href="/san-pham.html" aria-label="Tìm sản phẩm">${icon('search')}</a>
+          ${home ? `<form class="home-search" action="/san-pham.html" role="search">
+            <input type="search" name="q" aria-label="Tìm quần áo SADC" placeholder="Tìm quần áo">
+            <button type="submit" aria-label="Tìm kiếm">${icon('search')}</button>
+          </form>` : ''}
+          <a class="icon-btn${home ? ' home-search-shortcut' : ''}" href="/san-pham.html${home ? '#product-search' : ''}" aria-label="Tìm sản phẩm">${icon('search')}</a>
           <a class="icon-btn" href="/gio-hang.html" aria-label="Giỏ hàng">${icon('bag')}<span class="cart-count" id="cart-count">${cartCount()}</span></a>
           <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-expanded="false">${icon('menu')}</button>
         </div>
       </div><nav class="mobile-nav" id="mobile-nav" aria-label="Menu điện thoại">${nav}<a href="/gio-hang.html">Giỏ hàng (${cartCount()})</a></nav></header>`;
+    const announcement = `<div class="announcement">${CONFIG.announcement || 'TỰ TIN VỚI CHẤT RIÊNG · SADC CLOTHING'}</div>`;
+    $('#site-header').insertAdjacentHTML(home ? 'beforeend' : 'afterbegin', announcement);
     const toggle = $('#menu-toggle');
     toggle?.addEventListener('click',()=>{const navEl=$('#mobile-nav');const open=navEl.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.innerHTML=icon(open?'close':'menu');});
   }
@@ -119,22 +134,177 @@
   }
 
   function homePage() {
-    const featured=['u01','m03','w04','u02','m04'].map(getProduct).filter(Boolean);
-    return `<section class="hero"><div class="container"><div class="hero-grid">
-      <div class="hero-copy"><div><div class="eyebrow">SADC CLOTHING · VIỆT NAM</div><h1>MẶC CHẤT <span>RIÊNG.</span></h1><p class="hero-lead">Tối giản trong thiết kế. Tự do trong cách thể hiện. Những món đồ dành cho nhịp sống luôn chuyển động của bạn.</p><div class="hero-actions"><a class="button light" href="/san-pham.html">Khám phá sản phẩm ${icon('arrow')}</a><a class="button outline" style="color:#fff;border-color:#666" href="/ve-chung-toi.html">Về SADC</a></div></div><div class="eyebrow">S / A / D / C &nbsp; · &nbsp; EVERYDAY UNIFORM</div></div>
-      <div class="hero-visual"><img src="${asset('unisex-hoodie.webp')}" alt="Hoodie SADC tông xám"><div class="hero-stamp">NEW<br>SEASON<br>2026</div><div class="hero-visual-label"><strong>Đơn giản. Hiện đại. Dễ ứng dụng.</strong><span>Bộ sưu tập mới · SADC Studio</span></div></div>
-    </div></div></section>
-    <div class="container"><div class="trust-strip"><div class="trust-item">${icon('truck')}<div><strong>Giao hàng toàn quốc</strong><small>Đưa SADC đến bạn</small></div></div><div class="trust-item">${icon('shield')}<div><strong>Thanh toán linh hoạt</strong><small>Thông tin rõ ràng</small></div></div><div class="trust-item">${icon('refresh')}<div><strong>Đổi trả dễ dàng</strong><small>Chính sách sẽ cập nhật</small></div></div><div class="trust-item">${icon('mail')}<div><strong>Hỗ trợ khách hàng</strong><small>Luôn lắng nghe bạn</small></div></div></div></div>
-    <section class="section"><div class="container"><div class="section-head"><div><div class="eyebrow">CHỌN PHONG CÁCH CỦA BẠN</div><h2>Một chất riêng.<br>Ba cách thể hiện.</h2><p>Khám phá những lựa chọn dành cho bạn.</p></div><a class="text-link" href="/san-pham.html">XEM TẤT CẢ SẢN PHẨM →</a></div><div class="category-grid">
-      ${[['Nam','nam-ao-khoac-track.webp','Tối giản, năng động','Nam'],['Nữ','nu-sweatshirt.webp','Tự tin theo cách riêng','Nữ'],['Unisex','unisex-ao-thun-oversize.webp','Không giới hạn phong cách','Unisex']].map(([name,img,sub,cat])=>`<a class="category-card" href="/san-pham.html?nhom=${encodeURIComponent(cat)}"><img src="${asset(img)}" alt="Thời trang ${name}" loading="lazy"><div class="category-card-content"><div><h3>${name}</h3><p>${sub}</p></div><span class="circle-arrow">↗</span></div></a>`).join('')}
-    </div></div></section>
-    <section class="section" style="padding-top:0"><div class="container"><div class="section-head"><div><div class="eyebrow">LỰA CHỌN NỔI BẬT</div><h2>Những món đáng thử.</h2><p>20 sản phẩm mẫu để bạn khám phá SADC.</p></div><a class="text-link" href="/san-pham.html">MUA SẮM NGAY →</a></div><div class="product-grid">${featured.map(productCard).join('')}</div></div></section>
-    <section class="section"><div class="container"><div class="about-intro"><div class="about-visual"><span>SADC</span><small>LESS NOISE · MORE STYLE</small></div><div class="about-copy"><div class="eyebrow">SADC STUDIO</div><h2>Không cần giống ai.<br>Chỉ cần là bạn.</h2><p>SADC hướng đến những thiết kế tối giản, dễ ứng dụng và đủ linh hoạt để đồng hành cùng nhiều phiên bản của chính bạn.</p><a class="button" href="/ve-chung-toi.html">Tìm hiểu thêm ${icon('arrow')}</a></div></div></div></section>`;
+    // Chỉnh ảnh, chữ và dữ liệu mẫu của trang chủ trong public/js/config.js → home.
+    const { hero, shelves, categories, departments, looks, story, faqs } = CONFIG.home;
+
+    return `<section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="/assets/banners/${hero.image}" alt="${hero.alt}" fetchpriority="high">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker">${hero.label}</p>
+          <h1 class="hero-title" id="hero-title">${hero.title} <span>${hero.accent}</span></h1>
+          <p class="hero-lead">${hero.description}</p>
+          <div class="hero-actions">
+            <a class="button hero-link" href="${hero.url}">${hero.action} ${icon('arrow')}</a>
+            <a class="hero-looks" href="#phoi-do">Xem cách phối đồ ${icon('arrow')}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="home-nav" aria-label="Danh mục mua sắm">
+      <div class="container home-nav-inner">
+        ${categories.map(category => `<a href="${category.url}">
+          <img src="${asset(category.image)}" alt="" width="60" height="60">
+          <span>${category.name}</span>${icon('arrow')}
+        </a>`).join('')}
+      </div>
+    </nav>
+    ${homeShelf('moi-len-ke', shelves.arrivals)}
+    <section class="home-section home-departments" aria-labelledby="department-title">
+      <div class="container">
+        <div class="home-section-head" data-home-reveal>
+          <h2 id="department-title">Mua theo danh mục</h2>
+        </div>
+        <div class="home-department-grid">
+          ${departments.map(({ name, group, image, description, shortcuts }) => {
+            const groupUrl = `/san-pham.html?nhom=${encodeURIComponent(group)}`;
+            return `<article class="home-department" data-home-reveal>
+              <img src="${asset(image)}" alt="" loading="lazy">
+              <div class="home-department-copy">
+                <h3>${name}</h3>
+                <p>${description}</p>
+                <div class="home-department-links">
+                  ${shortcuts.map(label => `<a href="${groupUrl}&amp;q=${encodeURIComponent(label)}">${label}</a>`).join('')}
+                </div>
+                <a class="home-text-link" href="${groupUrl}">Xem tất cả ${icon('arrow')}</a>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+    ${homeShelf('mac-moi-ngay', shelves.essentials)}
+    <section class="home-section home-lookbook" id="phoi-do" aria-labelledby="lookbook-title">
+      <div class="container">
+        <div class="home-section-head" data-home-reveal>
+          <h2 id="lookbook-title">Mặc gì xuống phố?</h2>
+          <p>Hai cách phối từ những món có trong danh mục SADC.</p>
+        </div>
+        <div class="home-look-grid">
+          ${looks.map(look => `<article class="home-look" data-home-reveal>
+            <div class="home-look-images">
+              ${look.productIds.map(getProduct).filter(Boolean).map(product => `<figure>
+                <img src="${asset(product.image)}" alt="" loading="lazy">
+                <figcaption>${product.name}</figcaption>
+              </figure>`).join('')}
+            </div>
+            <div class="home-look-copy">
+              <h3>${look.title}</h3>
+              <p>${look.description}</p>
+              <a class="home-text-link" href="${look.url}">${look.action} ${icon('arrow')}</a>
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-studio" aria-labelledby="studio-title">
+      <div class="container home-studio-inner" data-home-reveal>
+        <div>
+          <p class="home-studio-label">SADC Studio</p>
+          <h2 id="studio-title">${story.title}</h2>
+        </div>
+        <div class="home-studio-copy">
+          ${story.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+          <a class="home-text-link" href="/ve-chung-toi.html">Về SADC ${icon('arrow')}</a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-faq" id="hoi-dap" aria-labelledby="faq-title">
+      <div class="container home-faq-inner">
+        <div data-home-reveal>
+          <h2 id="faq-title">Bạn hỏi,<br>SADC trả lời.</h2>
+          <a class="home-text-link" href="/lien-he.html">Liên hệ với SADC ${icon('arrow')}</a>
+        </div>
+        <div class="home-faq-list" data-home-reveal>
+          ${faqs.map(({ question, answer }) => `<details>
+            <summary>${question}<span aria-hidden="true"></span></summary>
+            <p>${answer}</p>
+          </details>`).join('')}
+        </div>
+      </div>
+    </section>
+    <div class="container home-support">
+      <div class="trust-strip">
+        <div class="trust-item">${icon('truck')}<div><strong>Giao hàng toàn quốc</strong><small>Đưa SADC đến bạn</small></div></div>
+        <div class="trust-item">${icon('shield')}<div><strong>Thanh toán linh hoạt</strong><small>Thông tin rõ ràng</small></div></div>
+        <div class="trust-item">${icon('refresh')}<div><strong>Đổi trả dễ dàng</strong><small>Chính sách sẽ cập nhật</small></div></div>
+        <div class="trust-item">${icon('mail')}<div><strong>Hỗ trợ khách hàng</strong><small>Luôn lắng nghe bạn</small></div></div>
+      </div>
+    </div>`;
+  }
+
+  function homeShelf(id, shelf) {
+    const products = shelf.productIds.map(getProduct).filter(Boolean);
+    return `<section class="home-section home-shelf" aria-labelledby="${id}-title" data-home-shelf>
+      <div class="container">
+        <div class="home-section-head" data-home-reveal>
+          <h2 id="${id}-title">${shelf.title}</h2>
+          <div class="home-shelf-actions">
+            <a class="home-text-link" href="${shelf.url}">${shelf.action} ${icon('arrow')}</a>
+            <div class="home-shelf-controls" role="group" aria-label="Cuộn dãy ${shelf.title}">
+              <button type="button" data-shelf-step="-1" aria-label="Sản phẩm trước" aria-controls="${id}" disabled>${icon('arrow')}</button>
+              <button type="button" data-shelf-step="1" aria-label="Sản phẩm tiếp theo" aria-controls="${id}">${icon('arrow')}</button>
+            </div>
+          </div>
+        </div>
+        <div class="home-shelf-track" id="${id}" tabindex="0" role="group" aria-labelledby="${id}-title" data-home-reveal>
+          ${products.map(productCard).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function bindHomeShelves() {
+    $$('[data-home-shelf]').forEach(shelf => {
+      const track = $('.home-shelf-track', shelf);
+      const previous = $('[data-shelf-step="-1"]', shelf);
+      const next = $('[data-shelf-step="1"]', shelf);
+      const updateButtons = () => {
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
+      };
+      [previous, next].forEach(button => {
+        button.addEventListener('click', () => {
+          const card = track.firstElementChild;
+          if (!card) return;
+          const gap = parseFloat(getComputedStyle(track).columnGap);
+          const step = card.getBoundingClientRect().width + gap;
+          track.scrollBy({ left: Number(button.dataset.shelfStep) * step });
+        });
+      });
+      track.addEventListener('scroll', updateButtons, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(updateButtons).observe(track);
+      updateButtons();
+    });
+  }
+
+  function bindHomeAnimations() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('home-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+
+    $$('[data-home-reveal]').forEach(element => observer.observe(element));
   }
 
   function productsPage() {
-    const group = PRODUCTS.filter(p=>p.category!=='Phụ kiện');
-    return `<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/index.html">Trang chủ</a> / Sản phẩm</div><h1>Sản phẩm</h1><p>Khám phá bộ sưu tập Nam, Nữ và Unisex — những thiết kế dễ phối, dễ mặc, dành cho mỗi ngày.</p></div></section><section class="section" style="padding-top:0"><div class="container"><div class="catalog-toolbar"><div class="category-tabs" id="product-tabs">${['Tất cả','Nam','Nữ','Unisex'].map(x=>`<button class="tab-button ${activeFilter===x?'active':''}" data-filter="${x}">${x}${x!=='Tất cả'?` (${group.filter(p=>p.category===x).length})`:''}</button>`).join('')}</div><div class="toolbar-right"><input class="search-input" id="product-search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm"><select class="select-input" id="product-sort" aria-label="Sắp xếp"><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="name">Tên A–Z</option></select></div></div><p class="result-count" id="product-count"></p><div class="product-grid" id="product-grid"></div></div></section>`;
+    const group = clothingProducts;
+    const title = newArrivals ? 'Quần áo mới lên kệ' : 'Sản phẩm';
+    return `<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/index.html">Trang chủ</a> / ${title}</div><h1>${title}</h1><p>${newArrivals ? '<a href="/san-pham.html" style="text-decoration:underline">Xem tất cả sản phẩm</a>' : 'Khám phá bộ sưu tập Nam, Nữ và Unisex — những thiết kế dễ phối, dễ mặc, dành cho mỗi ngày.'}</p></div></section><section class="section" style="padding-top:0"><div class="container"><div class="catalog-toolbar"><div class="category-tabs" id="product-tabs">${['Tất cả','Nam','Nữ','Unisex'].map(x=>`<button class="tab-button ${activeFilter===x?'active':''}" data-filter="${x}">${x}${x!=='Tất cả'?` (${group.filter(p=>p.category===x).length})`:''}</button>`).join('')}</div><div class="toolbar-right"><input class="search-input" id="product-search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm"><select class="select-input" id="product-sort" aria-label="Sắp xếp"><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="name">Tên A–Z</option></select></div></div><p class="result-count" id="product-count"></p><div class="product-grid" id="product-grid"></div></div></section>`;
   }
 
   function accessoriesPage() {
@@ -161,16 +331,18 @@
   function bindCatalog() {
     if(document.body.dataset.page==='products'){
       const grid=$('#product-grid');
+      const search = $('#product-search');
+      search.value = searchText;
       const render=()=>{
-        let list=PRODUCTS.filter(p=>p.category!=='Phụ kiện'&&(activeFilter==='Tất cả'||p.category===activeFilter));
-        const q=searchText.toLocaleLowerCase('vi');if(q)list=list.filter(p=>(p.name+' '+p.category+' '+p.type).toLocaleLowerCase('vi').includes(q));
+        let list=clothingProducts.filter(p=>activeFilter==='Tất cả'||p.category===activeFilter);
+        const q=searchText.trim().toLocaleLowerCase('vi');if(q)list=list.filter(p=>(p.name+' '+p.category+' '+p.type).toLocaleLowerCase('vi').includes(q));
         if(sortMode==='price-asc')list.sort((a,b)=>a.price-b.price);if(sortMode==='price-desc')list.sort((a,b)=>b.price-a.price);if(sortMode==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
         $('#product-count').textContent=`${list.length} sản phẩm`;
         grid.innerHTML=list.length?list.map(productCard).join(''):`<div class="empty-state" style="grid-column:1/-1"><h3>Không tìm thấy sản phẩm</h3><p>Thử từ khóa khác nhé.</p></div>`;bindProductButtons(grid);
         $$('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter));
       };
       $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;const url=new URL(location.href);if(activeFilter==='Tất cả')url.searchParams.delete('nhom');else url.searchParams.set('nhom',activeFilter);history.replaceState({},'',url);render();}));
-      $('#product-search').addEventListener('input',e=>{searchText=e.target.value;render();});$('#product-sort').addEventListener('change',e=>{sortMode=e.target.value;render();});render();
+      search.addEventListener('input',e=>{searchText=e.target.value;render();});$('#product-sort').addEventListener('change',e=>{sortMode=e.target.value;render();});render();
     }
     if(document.body.dataset.page==='accessories'){
       const render=()=>{let list=PRODUCTS.filter(p=>p.category==='Phụ kiện');const q=$('#accessory-search').value.toLocaleLowerCase('vi');if(q)list=list.filter(p=>(p.name+' '+p.type).toLocaleLowerCase('vi').includes(q));const s=$('#accessory-sort').value;if(s==='price-asc')list.sort((a,b)=>a.price-b.price);if(s==='price-desc')list.sort((a,b)=>b.price-a.price);$('#accessory-count').textContent=`${list.length} phụ kiện`;$('#accessory-grid').innerHTML=list.length?list.map(productCard).join(''):`<div class="empty-state" style="grid-column:1/-1">Không tìm thấy phụ kiện.</div>`;bindProductButtons($('#accessory-grid'));};$('#accessory-search').addEventListener('input',render);$('#accessory-sort').addEventListener('change',render);render();
@@ -191,6 +363,10 @@
     const page=document.body.dataset.page;let html='';
     if(page==='home')html=homePage();else if(page==='products')html=productsPage();else if(page==='accessories')html=accessoriesPage();else if(page==='cart')html=renderCartPage();else if(page==='contact')html=contactPage();else if(page==='about')html=aboutPage();
     $('#page-content').innerHTML=html;
+    if (page === 'home') {
+      bindHomeShelves();
+      bindHomeAnimations();
+    }
     bindProductButtons();bindCatalog();bindCart();bindContact();updateCartBadge();
   }
 
