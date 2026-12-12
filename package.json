@@ -1,0 +1,10 @@
+{
+  "name": "sadc-clothing-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website SADC Clothing — bản giao diện tĩnh tiếng Việt",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
