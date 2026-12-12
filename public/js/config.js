@@ -63,26 +63,11 @@ window.SADC_CONFIG = {
         shortcuts: ["Áo thun", "Áo nỉ", "Quần"]
       }
     ],
-    // Gợi ý phối đồ mẫu. productIds chọn ảnh sản phẩm; url đặt đích cho nút xem đồ.
-    looks: [
-      {
-        title: "Qua phố sau mưa",
-        description: "Mặc hoodie xám với quần track đen, rồi thêm một đôi sneaker trắng để bộ đồ tối màu có điểm sáng.",
-        productIds: ["u02", "u03"],
-        url: "/san-pham.html?nhom=Unisex",
-        action: "Xem đồ Unisex"
-      },
-      {
-        title: "Tan ca, lên phố",
-        description: "Khoác track jacket ngoài áo thun trắng và phối với quần cargo. Để áo khoác mở nếu muốn thấy rõ từng lớp.",
-        productIds: ["m03", "m04"],
-        url: "/san-pham.html?nhom=Nam",
-        action: "Xem đồ nam"
-      }
-    ],
-    // Câu chuyện thương hiệu minh họa. Thay bằng câu chuyện chính thức khi có.
+    // Câu chuyện mẫu dùng ở Trang chủ và Về SADC. Ảnh chỉ xuất hiện ở trang Về SADC.
     story: {
       title: "Từ hẻm nhỏ ra phố lớn.",
+      image: "sadc-street-lime.webp",
+      imageAlt: "Người mẫu mặc hoodie xám và quần cargo trên dốc bê tông Sài Gòn",
       paragraphs: [
         "SADC lấy cảm hứng từ nhịp sống Sài Gòn, từ những chuyến xe buổi sáng đến các cuộc hẹn tự phát sau giờ làm.",
         "Tủ đồ của studio bắt đầu từ vài món dễ mặc cùng nhau. Một chiếc áo rộng vừa đủ, một chiếc quần dễ di chuyển và một lớp khoác cho lúc trời đổi ý."
@@ -105,6 +90,34 @@ window.SADC_CONFIG = {
       {
         question: "Mình có thể đặt hàng ngay trên website không?",
         answer: "Website đang chạy ở chế độ thử nghiệm. Bạn có thể thêm sản phẩm vào giỏ và tạo đơn mẫu. Đơn mẫu được lưu trên trình duyệt của bạn."
+      }
+    ]
+  },
+
+  // PHỐI ĐỒ — nội dung mẫu cho phoi-do.html. productIds lấy từ public/js/products.js.
+  lookbook: {
+    description: "Gợi ý phối streetwear từ những món có trong danh mục SADC. Chọn một món để xem giá, màu và size.",
+    looks: [
+      {
+        title: "Qua phố sau mưa",
+        description: "Mặc hoodie xám với quần track đen, rồi thêm một đôi sneaker trắng để bộ đồ tối màu có điểm sáng.",
+        productIds: ["u02", "u03"],
+        url: "/san-pham.html?nhom=Unisex",
+        action: "Xem đồ Unisex"
+      },
+      {
+        title: "Tan ca, lên phố",
+        description: "Khoác track jacket ngoài áo thun trắng và phối với quần cargo. Để áo khoác mở nếu muốn thấy rõ từng lớp.",
+        productIds: ["m03", "m04"],
+        url: "/san-pham.html?nhom=Nam",
+        action: "Xem đồ nam"
+      },
+      {
+        title: "Cuối tuần thảnh thơi",
+        description: "Phối baby tee gọn với quần ống rộng để cân tỷ lệ. Thêm một chiếc túi đeo vai nhỏ cho buổi cà phê hoặc dạo phố.",
+        productIds: ["w01", "w05"],
+        url: "/san-pham.html?nhom=Nữ",
+        action: "Xem đồ nữ"
       }
     ]
   }
